@@ -4,21 +4,21 @@
 // Links to PDFs that are not uploaded yet are shown automatically as a dashed "soon" label.
 window.PUBLICATIONS = [
   {
-    id: "pub-cut-edges",
+    id: "pub-spanning-trees",
     featured: true,
     year: 2026,
     category: "Graph Theory",
     status: "Preprint / Manuscript",
-    title: "Degree-Sum Conditions for Few Cut-Edges: The Extremal Function and Conflict-Free Connection",
-    authors: "Dinh Hanh Dang, Trung Duy Doan, Pham Hoang Ha, Vu Quang Minh",
+    title: "Degree-Sum Conditions for Spanning Trees with Bounded Leaves and Degree Sums",
+    authors: "Vu Quang Minh, et al.",
     venue: "Manuscript in preparation",
-    abstract: "",
+    abstract: "We investigate sufficient degree-sum conditions ensuring that a connected graph admits a spanning tree with bounded leaves (k-ended spanning tree) or bounded branch-vertex degree sums, and construct extremal graph families showing the sharpness of the bounds.",
     pdfUrl: "assets/pdf/spanning-trees-preprint.pdf",
     slidesUrl: "",
     arxivUrl: "",
-    bibtex: `@article{dang2026cutedges,
-  author  = {Dang, Dinh Hanh and Doan, Trung Duy and Pham, Hoang Ha and Vu, Quang Minh},
-  title   = {Degree-Sum Conditions for Few Cut-Edges: The Extremal Function and Conflict-Free Connection},
+    bibtex: `@article{vu2026spanning,
+  author  = {Vu, Quang Minh},
+  title   = {Degree-Sum Conditions for Spanning Trees with Bounded Leaves},
   journal = {Preprint},
   year    = {2026}
 }`
