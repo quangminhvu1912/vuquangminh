@@ -672,17 +672,6 @@ a:hover > .ext-icon { color: var(--accent); transform: translate(1px, -1px); }
 .article-body pre code { padding: 0; background: none; }
 
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
-.katex { color: var(--text); }
-.katex .frac-line,
-.katex .sqrt-line,
-.katex .overline-line,
-.katex .underline-line {
-  border-bottom-color: currentColor;
-}
-.katex svg {
-  fill: currentColor;
-  stroke: currentColor;
-}
 
 /* LaTeX-style environments */
 .math-box { margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.25rem; border-left: 3px solid var(--accent); }
@@ -1364,3 +1353,13 @@ details.math-proof summary:hover { color: var(--text); }
 @media print {
   .read-progress, .anchor-btn, .graph-host, .card-arrow, .hero::before { display: none !important; }
 }
+
+/* ==========================================================================
+   KaTeX in dark mode: keep hairline strokes visible
+   KaTeX draws the tall delimiters around big expressions (‖ … ‖, ( … ), [ … ])
+   as SVG paths only ~1 screen pixel wide. On a dark background, anti-aliasing
+   at fractional display scalings (125 %, 150 %) turns them thin and grey.
+   A slightly thicker outline keeps them as solid as the surrounding glyphs.
+   ========================================================================== */
+[data-theme="dark"] .katex svg path { stroke: currentColor; stroke-width: 30; }
+[data-theme="dark"] .katex .sqrt svg path { stroke-width: 12; }
