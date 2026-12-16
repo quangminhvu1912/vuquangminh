@@ -4,7 +4,7 @@
 // Links to PDFs that are not uploaded yet are shown automatically as a dashed "soon" label.
 window.PUBLICATIONS = [
   {
-    id: "pub-spanning-trees",
+    id: "pub-cut-edges",
     featured: true,
     year: 2026,
     category: "Graph Theory",
@@ -16,8 +16,9 @@ window.PUBLICATIONS = [
     pdfUrl: "assets/pdf/spanning-trees-preprint.pdf",
     slidesUrl: "",
     arxivUrl: "",
-  author  = {Vu, Quang Minh},
-  title   = {Degree-Sum Conditions for Spanning Trees with Bounded Leaves},
+    bibtex: `@article{dang2026cutedges,
+  author  = {Dang, Dinh Hanh and Doan, Trung Duy and Pham, Hoang Ha and Vu, Quang Minh},
+  title   = {Degree-Sum Conditions for Few Cut-Edges: The Extremal Function and Conflict-Free Connection},
   journal = {Preprint},
   year    = {2026}
 }`
