@@ -672,6 +672,17 @@ a:hover > .ext-icon { color: var(--accent); transform: translate(1px, -1px); }
 .article-body pre code { padding: 0; background: none; }
 
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
+.katex { color: var(--text); }
+.katex .frac-line,
+.katex .sqrt-line,
+.katex .overline-line,
+.katex .underline-line {
+  border-bottom-color: currentColor;
+}
+.katex svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
 
 /* LaTeX-style environments */
 .math-box { margin: 1.5rem 0; padding: 0.2rem 0 0.2rem 1.25rem; border-left: 3px solid var(--accent); }
