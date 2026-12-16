@@ -369,8 +369,7 @@
   function initChrome() {
     const cfg = site();
     const name = cfg.name || "";
-    document.getElementById("header-name").innerHTML =
-      `<span class="brand-mark" aria-hidden="true">${esc(initials(name))}</span><span>${esc(name)}</span>`;
+    document.getElementById("header-name").textContent = name;
     document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${name}`;
 
     const latest = postsNewestFirst()[0];
@@ -688,7 +687,7 @@
   }
 
   function renderAbout() {
-    const cfg = site();
+    const  = site();
     const posts = postsNewestFirst().slice(0, 4);
     const featured = featuredPubs();
 
@@ -696,17 +695,17 @@
     const withLead = (html) => html.replace(/^([^:<$]{2,60}):(\s)/, "<strong>$1</strong>:$2");
 
     const rows = [];
-    if (cfg.cvUrl) {
+    if (.cvUrl) {
       rows.push(
-        `<li><a class="link-row" href="${cfg.cvUrl}" target="_blank" rel="noopener" ${fileAttrs(cfg.cvUrl, "Curriculum Vitae (PDF)")}><span>Curriculum Vitae (PDF)</span>${ARROW}</a></li>`
+        `<li><a class="link-row" href="${.cvUrl}" target="_blank" rel="noopener" ${fileAttrs(.cvUrl, "Curriculum Vitae (PDF)")}><span>Curriculum Vitae (PDF)</span>${ARROW}</a></li>`
       );
     }
-    if (cfg.email) {
+    if (.email) {
       rows.push(
-        `<li class="link-email"><a href="mailto:${cfg.email}"><span>Email</span><span class="link-value">${cfg.email}</span></a><button type="button" class="text-action" data-copy-email>Copy</button></li>`
+        `<li class="link-email"><a href="mailto:${.email}"><span>Email</span><span class="link-value">${.email}</span></a><button type="button" class="text-action" data-copy-email>Copy</button></li>`
       );
     }
-    list(cfg.links).forEach((l) => {
+    list(.links).forEach((l) => {
       rows.push(
         `<li><a href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span>${ARROW}</a></li>`
       );
@@ -762,9 +761,9 @@
       <section class="hero" aria-label="Introduction">
         <div class="hero-main">
           ${
-            cfg.photo
+            .photo
               ? `<img class="avatar" src="${cfg.photo}" alt="${esc(cfg.photoAlt || `Portrait of ${cfg.name}`)}" width="144" height="144" />`
-              : `<div class="avatar monogram" aria-hidden="true">${esc(initials(cfg.name))}</div>`
+              : ""
           }
           <div class="hero-text">
             ${cfg.eyebrow ? `<p class="eyebrow">${cfg.eyebrow}</p>` : ""}
@@ -776,7 +775,6 @@
         </div>
 
         <aside class="hero-aside" aria-labelledby="links-heading">
-          <div class="graph-host" id="graph-host"></div>
           <h2 class="aside-label" id="links-heading">Links and contact</h2>
           <ul class="link-stack">${rows.join("")}</ul>
         </aside>
@@ -815,7 +813,6 @@
       });
     }
 
-    mountGraph(document.getElementById("graph-host"));
     guardFiles(root);
     keepShortPrefixesTogether(root);
     renderMath(root);
